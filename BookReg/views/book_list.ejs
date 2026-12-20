@@ -1,0 +1,27 @@
+<%- include('headerLayout') %>
+    <h1>보유 도서 목록</h1>
+    <a href="/insert">도서추가</a>
+    <hr>
+    <table width="100%" border="1">
+        <tr>
+            <th>삭제</th>
+            <th>수정</th>
+            <th>번호</th>
+            <th>제목</th>
+            <th>저자</th>
+            <th>출판사</th>
+            <th>발행일</th>
+        </tr>
+        <% data.forEach(function (item, index) { %>
+            <tr>
+                <td><a href="/delete/<%= item.book_id %>">삭제</a></td>
+                <td><a href="/edit/<%= item.book_id %>">수정</a></td>
+                <td><%= item.book_id %></td>
+                <td><a href="/review/<%= item.book_id %>"><%= item.title %></a></td>
+                <td><%= item.author %></td>
+                <td><%= item.publisher %></td>
+                <td><%= item.pub_date %></td>
+            </tr>
+        <% }); %>
+    </table>
+<%- include('footerLayout') %>

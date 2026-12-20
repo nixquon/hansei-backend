@@ -1,0 +1,82 @@
+<% include('headerLayout') %>
+    <h1>도서정보</h1>
+    <a href="/">도서목록</a>
+    <hr>
+    <table width="100%">
+        <tr>
+            <td>제목 :</td>
+            <td><%= book.title %></td>
+            <td>저자 :</td>
+            <td><%= book.author %></td>
+        </tr>
+        <tr>
+            <td>출판사 :</td>
+            <td><%= book.publisher %></td>
+            <td>발행일자 :</td>
+            <td><%= book.pub_date %></td>
+        </tr>
+        <tr>
+            <td>쪽수 :</td>
+            <td><%= book.tot_page %>페이지</td>
+            <td>ISBN :</td>
+            <td><%= book.isbn %></td>
+        </tr>
+        <tr>
+            <td>정가 :</td>
+            <td><%= book.price %>원</td>
+            <td>도서사진</td>
+            <td><img src="/images/<%= book.image %>" alt="도서 사진" width="150" height="200" /></td>
+        </tr>
+    </table>
+    <hr>
+    <h2>도서 리뷰 리스트</h2>
+    <table width="100%" border="1">
+        <colgroup>
+            <col width="5%">
+            <col width="15%">
+            <col width="66%">
+            <col width="7%">
+            <col width="7%">
+        </colgroup>
+        <tr>
+            <th>번호</th>
+            <th>작성자</th>
+            <th>내용</th>
+            <th>수정</th>
+            <th>삭제</th>
+        </tr>
+        <% reviews.forEach(function (item, index) { %>
+            <tr data-review-no="<%= item.review_no %>" data-writer="<%= item.writer %>" data-content="<%= item.content %>">
+                <td><%= item.review_no %></td>
+                <td><%= item.writer %></td>
+                <td><%= item.content %></td>
+                <td align="center">
+                    <button type="button" onclick="r=this.closest('tr').dataset;f=document.reviewForm;f.action='/review/<%= book.book_id %>/edit/'+r.reviewNo;f.writer.value=r.writer;f.content.value=r.content;f.submitBtn.value='수정';f.password.focus()">수정</button>
+                </td>
+                <td align="center">
+                    <button type="button" onclick="r=this.closest('tr').dataset;f=document.reviewForm;f.action='/review/<%= book.book_id %>/delete/'+r.reviewNo;f.writer.value=r.writer;f.content.value=r.content;f.submitBtn.value='삭제';f.password.focus()">삭제</button>
+                </td>
+            </tr>
+        <% }); %>
+    </table>
+    <form name="reviewForm" method="post">
+        <fieldset>
+            <legend>리뷰 입력 데이터</legend>
+            <table>
+                <tr>
+                    <td><label>작성자</label></td>
+                    <td><input type="text" name="writer" required></td>
+                </tr>
+                <tr>
+                    <td><label>비밀번호</label></td>
+                    <td><input type="password" name="password" maxlength="64" required></td>
+                </tr>
+                <tr>
+                    <td><label>내용</label></td>
+                    <td><textarea name="content" rows="5" cols="80" required></textarea></td>
+                </tr>
+            </table>
+            <input type="submit" name="submitBtn" value="제출">
+        </fieldset>
+    </form>
+<% include('footerLayout') %>

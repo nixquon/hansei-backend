@@ -1,0 +1,44 @@
+<% include('headerLayout') %>
+    <h1>도서 정보 입력 페이지</h1>
+    <hr>
+    <form method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>입력데이터</legend>
+            <table>
+                <tr>
+                    <td><label>제목</label></td>
+                    <td><input type="text" name="title" size="50" required></td>
+                </tr>
+                <tr>
+                    <td><label>저자</label></td>
+                    <td><input type="text" name="author" size="100" required></td>
+                </tr>
+                <tr>
+                    <td><label>출판사</label></td>
+                    <td><input type="text" name="publisher" size="30" required></td>
+                </tr>
+                <tr>
+                    <td><label>발행일</label></td>
+                    <td><input type="date" name="pub_date" required></td>
+                </tr>
+                <tr>
+                    <td><label>쪽수</label></td>
+                    <td><input type="number" name="tot_page" required>페이지</td>
+                </tr>
+                <tr>
+                    <td><label>ISBN</label></td>
+                    <td><input type="test" name="isbn" required></td>
+                </tr>
+                <tr>
+                    <td><label>정가</label></td>
+                    <td><input type="number" name="price" required>원</td>
+                </tr>
+                <tr>
+                    <td><label>도서사진</label></td>
+                    <td><input type="file" name="book_image" required></td>
+                </tr>
+            </table>
+            <input type="submit">
+        </fieldset>
+    </form>
+<% include('footerLayout') %>
